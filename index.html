@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
   <title>Remidi IPS Kelas 6</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <style>
     :root {
       --bg: #e6f6f5;
@@ -38,8 +40,7 @@
       background-color: var(--bg);
       background-image:
         radial-gradient(circle at 12% 10%, rgba(14, 165, 233, 0.2) 0%, transparent 45%),
-        radial-gradient(circle at 88% 88%, rgba(16, 185, 129, 0.22) 0%, transparent 45%),
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='130' viewBox='0 0 260 130'%3E%3Cg fill='%230f766e' opacity='0.11'%3E%3Cpath d='M14 34 L28 42 L44 58 L54 74 L48 80 L34 68 L18 50 Z'/%3E%3Cpath d='M58 86 L78 88 L104 92 L114 96 L108 100 L82 96 L56 92 Z'/%3E%3Cpath d='M118 96 L128 96 L126 101 L117 100 Z'/%3E%3Cpath d='M132 97 L146 98 L145 103 L131 101 Z'/%3E%3Cpath d='M150 98 L168 96 L167 102 L149 103 Z'/%3E%3Cpath d='M86 38 L106 32 L124 40 L122 58 L112 72 L94 72 L84 58 Z'/%3E%3Cpath d='M136 46 L152 42 L156 50 L146 56 L154 64 L148 76 L140 72 L142 60 L134 56 Z'/%3E%3Cpath d='M170 46 L178 44 L180 56 L174 60 Z'/%3E%3Cpath d='M174 68 L188 66 L190 73 L176 74 Z'/%3E%3Cpath d='M196 58 L216 54 L238 62 L248 74 L244 86 L224 84 L208 76 L198 70 Z'/%3E%3C/g%3E%3C/svg%3E");
+        radial-gradient(circle at 88% 88%, rgba(16, 185, 129, 0.22) 0%, transparent 45%);
       color: var(--text);
       font-size: 16px;
       line-height: 1.55;
@@ -78,19 +79,35 @@
 
     .map-banner {
       width: 100%;
-      background: linear-gradient(135deg, #e0f2fe 0%, #ccfbf1 100%);
       border: 1.5px solid #bae6fd;
       border-radius: 14px;
-      padding: 10px 12px 6px;
-      margin-bottom: 4px;
+      overflow: hidden;
+      background: #e0f2fe;
+      position: relative;
+      z-index: 1;
     }
 
-    .map-banner svg {
+    .leaflet-map-box {
       width: 100%;
-      max-width: 440px;
-      height: auto;
-      display: block;
-      margin: 0 auto;
+      height: 195px;
+      z-index: 1;
+    }
+
+    @media (min-width: 520px) {
+      .leaflet-map-box {
+        height: 230px;
+      }
+    }
+
+    .map-caption {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      color: #0f766e;
+      background: #f0fdfa;
+      padding: 5px 10px;
+      border-top: 1px solid #ccfbf1;
+      text-align: center;
     }
 
     .stack {
@@ -432,47 +449,71 @@
     const STORAGE_KEY = 'remidi_ips_k6_v1';
 
     const INDONESIA_MAP_SVG = `
-      <div class="map-banner" aria-hidden="true">
-        <svg viewBox="0 0 460 155" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="islandGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#0d9488"/>
-              <stop offset="100%" stop-color="#059669"/>
-            </linearGradient>
-          </defs>
-          <!-- Subtle latitude/longitude & compass -->
-          <line x1="10" y1="78" x2="450" y2="78" stroke="#0284c7" stroke-opacity="0.18" stroke-dasharray="4 4"/>
-          <g transform="translate(425 28)" opacity="0.55">
-            <circle cx="0" cy="0" r="14" fill="none" stroke="#0f766e" stroke-width="1.2"/>
-            <polygon points="0,-11 3,0 0,3 -3,0" fill="#dc2626"/>
-            <polygon points="0,11 3,0 0,-3 -3,0" fill="#0f766e"/>
-            <text x="0" y="-16" text-anchor="middle" font-size="8" font-weight="700" fill="#0f766e">U</text>
-          </g>
-          <!-- Sumatera -->
-          <path d="M22 28 L38 35 L58 54 L78 76 L92 98 L82 106 L64 88 L42 64 L24 44 Z" fill="url(#islandGrad)" stroke="#ffffff" stroke-width="1.5"/>
-          <!-- Bangka Belitung -->
-          <circle cx="96" cy="84" r="4.5" fill="#10b981"/>
-          <circle cx="106" cy="89" r="3.5" fill="#10b981"/>
-          <!-- Jawa -->
-          <path d="M98 112 L134 114 L176 120 L198 124 L194 132 L156 128 L118 123 L95 119 Z" fill="url(#islandGrad)" stroke="#ffffff" stroke-width="1.5"/>
-          <!-- Bali & Nusa Tenggara -->
-          <path d="M204 125 L218 125 L216 132 L202 131 Z" fill="#14b8a6" stroke="#ffffff" stroke-width="1.2"/>
-          <path d="M223 126 L246 127 L244 134 L222 132 Z" fill="#14b8a6" stroke="#ffffff" stroke-width="1.2"/>
-          <path d="M252 128 L286 124 L285 133 L250 135 Z" fill="#14b8a6" stroke="#ffffff" stroke-width="1.2"/>
-          <!-- Kalimantan -->
-          <path d="M148 34 L182 24 L214 38 L216 64 L198 88 L168 90 L146 72 L144 50 Z" fill="url(#islandGrad)" stroke="#ffffff" stroke-width="1.5"/>
-          <!-- Sulawesi -->
-          <path d="M236 46 L268 38 L276 48 L256 58 L270 72 L262 94 L248 90 L250 72 L236 68 L234 56 Z" fill="url(#islandGrad)" stroke="#ffffff" stroke-width="1.5"/>
-          <!-- Maluku -->
-          <path d="M294 46 L308 42 L310 62 L298 66 Z" fill="#14b8a6" stroke="#ffffff" stroke-width="1.2"/>
-          <path d="M300 78 L328 76 L330 86 L302 88 Z" fill="#14b8a6" stroke="#ffffff" stroke-width="1.2"/>
-          <!-- Papua -->
-          <path d="M342 64 L378 58 L416 70 L438 86 L432 108 L402 104 L374 92 L352 84 Z" fill="url(#islandGrad)" stroke="#ffffff" stroke-width="1.5"/>
-          <!-- Label -->
-          <text x="230" y="149" text-anchor="middle" font-size="10" font-weight="800" letter-spacing="3" fill="#0f766e" opacity="0.8">NUSANTARA · INDONESIA</text>
-        </svg>
+      <div class="map-banner">
+        <div id="indonesiaMap" class="leaflet-map-box"></div>
+        <div class="map-caption">🗺️ PETA NUSANTARA · INDONESIA</div>
       </div>
     `;
+
+    let leafletMapInstance = null;
+
+    function initIndonesiaMap() {
+      const el = document.getElementById('indonesiaMap');
+      if (!el) return;
+
+      if (leafletMapInstance) {
+        try { leafletMapInstance.remove(); } catch (e) {}
+        leafletMapInstance = null;
+      }
+
+      if (typeof L === 'undefined') {
+        el.innerHTML = '<div style="display:flex;align-items:center;justify-content:center;height:100%;font-size:13px;color:#0f766e;font-weight:700;">🗺️ Peta Kepulauan Indonesia</div>';
+        return;
+      }
+
+      const map = L.map(el, {
+        center: [-2.2, 118.0],
+        zoom: 4,
+        minZoom: 3,
+        maxZoom: 8,
+        scrollWheelZoom: false,
+        attributionControl: false
+      });
+
+      L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+        subdomains: 'abcd',
+        maxZoom: 19
+      }).addTo(map);
+
+      // Fit cleanly across Indonesia (Sabang to Merauke)
+      map.fitBounds([[-11.2, 94.8], [6.2, 141.2]], { padding: [8, 8] });
+
+      // Pin wilayah Nusantara (tanpa bocoran kunci jawaban)
+      const regions = [
+        { name: 'Sumatra Barat', coords: [-0.95, 100.35] },
+        { name: 'Jawa Barat', coords: [-6.91, 107.61] },
+        { name: 'Jawa Tengah', coords: [-7.15, 110.14] },
+        { name: 'Bali', coords: [-8.41, 115.19] },
+        { name: 'Nusa Tenggara Timur', coords: [-8.66, 121.08] },
+        { name: 'Sulawesi', coords: [-2.55, 121.0] },
+        { name: 'Maluku', coords: [-3.70, 128.18] },
+        { name: 'Papua', coords: [-4.27, 138.08] }
+      ];
+
+      regions.forEach(r => {
+        L.circleMarker(r.coords, {
+          radius: 5.5,
+          fillColor: '#0d9488',
+          color: '#ffffff',
+          weight: 2,
+          opacity: 1,
+          fillOpacity: 0.95
+        }).addTo(map).bindPopup(`<strong>${r.name}</strong>`);
+      });
+
+      leafletMapInstance = map;
+      setTimeout(() => { try { map.invalidateSize(); } catch (e) {} }, 120);
+    }
 
     const QUESTIONS = [
       // BAGIAN A: PILIHAN GANDA (15 Soal)
@@ -1136,6 +1177,7 @@
       if (state.screen === 'welcome') app.innerHTML = renderWelcome();
       else if (state.screen === 'quiz') app.innerHTML = renderQuiz();
       else app.innerHTML = renderResults();
+      initIndonesiaMap();
     }
 
     loadState();
