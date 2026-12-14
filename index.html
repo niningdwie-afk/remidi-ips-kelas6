@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Remidi IPS Kelas 6</title>
+  <style>
+    :root {
+      --bg: #e6f6f5;
+      --card: #ffffff;
+      --border: #bae6fd;
+      --border-strong: #7dd3fc;
+      --text: #0f3a40;
+      --muted: #4b6b73;
+      --primary: #0f766e;
+      --primary-hover: #115e59;
+      --primary-soft: #f0fdfa;
+      --ocean: #0284c7;
+      --success: #16a34a;
+      --success-soft: #dcfce7;
+      --error: #dc2626;
+      --error-soft: #fee2e2;
+      --warning: #d97706;
+      --warning-soft: #fef3c7;
+      --radius: 18px;
+      --shadow: 0 4px 16px rgba(15, 118, 110, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(14, 165, 233, 0.2) 0%, transparent 45%),
+        radial-gradient(circle at 88% 88%, rgba(16, 185, 129, 0.22) 0%, transparent 45%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='130' viewBox='0 0 260 130'%3E%3Cg fill='%230f766e' opacity='0.11'%3E%3Cpath d='M14 34 L28 42 L44 58 L54 74 L48 80 L34 68 L18 50 Z'/%3E%3Cpath d='M58 86 L78 88 L104 92 L114 96 L108 100 L82 96 L56 92 Z'/%3E%3Cpath d='M118 96 L128 96 L126 101 L117 100 Z'/%3E%3Cpath d='M132 97 L146 98 L145 103 L131 101 Z'/%3E%3Cpath d='M150 98 L168 96 L167 102 L149 103 Z'/%3E%3Cpath d='M86 38 L106 32 L124 40 L122 58 L112 72 L94 72 L84 58 Z'/%3E%3Cpath d='M136 46 L152 42 L156 50 L146 56 L154 64 L148 76 L140 72 L142 60 L134 56 Z'/%3E%3Cpath d='M170 46 L178 44 L180 56 L174 60 Z'/%3E%3Cpath d='M174 68 L188 66 L190 73 L176 74 Z'/%3E%3Cpath d='M196 58 L216 54 L238 62 L248 74 L244 86 L224 84 L208 76 L198 70 Z'/%3E%3C/g%3E%3C/svg%3E");
+      color: var(--text);
+      font-size: 16px;
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 16px 14px 32px;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.96);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card-map::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 6px;
+      background: linear-gradient(90deg, #0284c7, #0d9488, #10b981, #0284c7);
+    }
+
+    .card-map {
+      padding-top: 20px;
+    }
+
+    .map-banner {
+      width: 100%;
+      background: linear-gradient(135deg, #e0f2fe 0%, #ccfbf1 100%);
+      border: 1.5px solid #bae6fd;
+      border-radius: 14px;
+      padding: 10px 12px 6px;
+      margin-bottom: 4px;
+    }
+
+    .map-banner svg {
+      width: 100%;
+      max-width: 440px;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .row-between {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid #99f6e4;
+    }
+
+    .badge-neutral {
+      background: #f1f5f9;
+      color: var(--muted);
+      border-color: transparent;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 24px;
+      line-height: 1.25;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    p { margin: 0; }
+    .muted { color: var(--muted); }
+    .text-sm { font-size: 14px; }
+    .text-xs { font-size: 13px; }
+    .text-center { text-align: center; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--card);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      padding: 12px 16px;
+      min-height: 48px;
+      border-radius: 13px;
+      cursor: pointer;
+      transition: transform 0.12s ease, background-color 0.12s ease, border-color 0.12s ease;
+      text-decoration: none;
+    }
+
+    .btn:active:not(:disabled) { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #0d9488, #0284c7);
+      border-color: #0f766e;
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(13, 148, 136, 0.28);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: linear-gradient(135deg, #0f766e, #0369a1);
+    }
+
+    .btn-finish {
+      background: linear-gradient(135deg, #0f766e, #065f46);
+      border-color: #065f46;
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(6, 95, 70, 0.24);
+    }
+
+    .btn-sm {
+      min-height: 38px;
+      padding: 7px 12px;
+      font-size: 13px;
+      border-radius: 10px;
+    }
+
+    .btn-block { width: 100%; }
+
+    .input {
+      width: 100%;
+      font-family: inherit;
+      font-size: 16px;
+      padding: 12px 14px;
+      border: 2px solid var(--border-strong);
+      border-radius: 12px;
+      background: #ffffff;
+      color: var(--text);
+      outline: none;
+    }
+
+    .input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.16);
+    }
+
+    .input-err { border-color: var(--error); background: #fef2f2; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    @media (max-width: 520px) {
+      .card { padding: 15px; }
+      .card-map { padding-top: 18px; }
+      h1 { font-size: 21px; }
+    }
+
+    .mini-box {
+      background: #f0fdfa;
+      border: 1.5px solid #ccfbf1;
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .mode-card {
+      text-align: center;
+      width: 100%;
+      background: #ffffff;
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      cursor: pointer;
+      font-family: inherit;
+      color: var(--text);
+      font-weight: 800;
+      font-size: 16px;
+    }
+
+    .mode-card.active {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: #ccfbf1;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #0284c7, #0d9488, #10b981);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .tab {
+      flex: 1;
+      border: 1.5px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 8px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .tab.active {
+      background: linear-gradient(135deg, #0d9488, #0284c7);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 14px;
+      min-height: 54px;
+      border-radius: 14px;
+      border: 2px solid var(--border);
+      background: #ffffff;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.12s ease, background-color 0.12s ease;
+    }
+
+    .option-btn:active { transform: scale(0.99); }
+
+    .option-btn.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .opt-letter {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 14px;
+      text-transform: uppercase;
+      flex-shrink: 0;
+      background: #ccfbf1;
+      color: var(--primary);
+    }
+
+    .option-btn.selected .opt-letter {
+      background: linear-gradient(135deg, #0d9488, #0284c7);
+      color: #ffffff;
+    }
+
+    .box-warn {
+      background: var(--warning-soft);
+      border: 1.5px solid #fcd34d;
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .box-err {
+      background: var(--error-soft);
+      border: 1.5px solid #fca5a5;
+      border-radius: 12px;
+      padding: 10px 12px;
+      color: var(--error);
+    }
+
+    .box-ok {
+      background: var(--success-soft);
+      border: 1.5px solid #86efac;
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .map-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+    }
+
+    .map-btn {
+      height: 42px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .map-btn.done {
+      background: var(--success-soft);
+      border-color: #86efac;
+      color: var(--success);
+    }
+
+    .map-btn.current {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .prompt-text {
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.5;
+      white-space: pre-line;
+      color: var(--text);
+    }
+
+    .divider {
+      height: 1px;
+      background: var(--border);
+      margin: 4px 0;
+    }
+
+    .nav-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .fade-in {
+      animation: fadeIn 0.2s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div id="app" class="container"></div>
+
+  <script>
+    const TEACHER_NAME = 'Ibu Nining Dwiningsih, S.Ikom';
+    const TEACHER_WA_NUMBER = '6285290737070';
+    const STORAGE_KEY = 'remidi_ips_k6_v1';
+
+    const INDONESIA_MAP_SVG = `
+      <div class="map-banner" aria-hidden="true">
+        <svg viewBox="0 0 460 155" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="islandGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#0d9488"/>
+              <stop offset="100%" stop-color="#059669"/>
+            </linearGradient>
+          </defs>
+          <!-- Subtle latitude/longitude & compass -->
+          <line x1="10" y1="78" x2="450" y2="78" stroke="#0284c7" stroke-opacity="0.18" stroke-dasharray="4 4"/>
+          <g transform="translate(425 28)" opacity="0.55">
+            <circle cx="0" cy="0" r="14" fill="none" stroke="#0f766e" stroke-width="1.2"/>
+            <polygon points="0,-11 3,0 0,3 -3,0" fill="#dc2626"/>
+            <polygon points="0,11 3,0 0,-3 -3,0" fill="#0f766e"/>
+            <text x="0" y="-16" text-anchor="middle" font-size="8" font-weight="700" fill="#0f766e">U</text>
+          </g>
+          <!-- Sumatera -->
+          <path d="M22 28 L38 35 L58 54 L78 76 L92 98 L82 106 L64 88 L42 64 L24 44 Z" fill="url(#islandGrad)" stroke="#ffffff" stroke-width="1.5"/>
+          <!-- Bangka Belitung -->
+          <circle cx="96" cy="84" r="4.5" fill="#10b981"/>
+          <circle cx="106" cy="89" r="3.5" fill="#10b981"/>
+          <!-- Jawa -->
+          <path d="M98 112 L134 114 L176 120 L198 124 L194 132 L156 128 L118 123 L95 119 Z" fill="url(#islandGrad)" stroke="#ffffff" stroke-width="1.5"/>
+          <!-- Bali & Nusa Tenggara -->
+          <path d="M204 125 L218 125 L216 132 L202 131 Z" fill="#14b8a6" stroke="#ffffff" stroke-width="1.2"/>
+          <path d="M223 126 L246 127 L244 134 L222 132 Z" fill="#14b8a6" stroke="#ffffff" stroke-width="1.2"/>
+          <path d="M252 128 L286 124 L285 133 L250 135 Z" fill="#14b8a6" stroke="#ffffff" stroke-width="1.2"/>
+          <!-- Kalimantan -->
+          <path d="M148 34 L182 24 L214 38 L216 64 L198 88 L168 90 L146 72 L144 50 Z" fill="url(#islandGrad)" stroke="#ffffff" stroke-width="1.5"/>
+          <!-- Sulawesi -->
+          <path d="M236 46 L268 38 L276 48 L256 58 L270 72 L262 94 L248 90 L250 72 L236 68 L234 56 Z" fill="url(#islandGrad)" stroke="#ffffff" stroke-width="1.5"/>
+          <!-- Maluku -->
+          <path d="M294 46 L308 42 L310 62 L298 66 Z" fill="#14b8a6" stroke="#ffffff" stroke-width="1.2"/>
+          <path d="M300 78 L328 76 L330 86 L302 88 Z" fill="#14b8a6" stroke="#ffffff" stroke-width="1.2"/>
+          <!-- Papua -->
+          <path d="M342 64 L378 58 L416 70 L438 86 L432 108 L402 104 L374 92 L352 84 Z" fill="url(#islandGrad)" stroke="#ffffff" stroke-width="1.5"/>
+          <!-- Label -->
+          <text x="230" y="149" text-anchor="middle" font-size="10" font-weight="800" letter-spacing="3" fill="#0f766e" opacity="0.8">NUSANTARA · INDONESIA</text>
+        </svg>
+      </div>
+    `;
+
+    const QUESTIONS = [
+      // BAGIAN A: PILIHAN GANDA (15 Soal)
+      {
+        id: 'A1', section: 'A', number: 1, type: 'mcq',
+        prompt: 'Indonesia memiliki beragam tarian tradisional, pakaian adat, lagu daerah, dan alat musik tradisional. Hal ini menunjukkan bahwa Indonesia kaya akan ....',
+        options: [
+          { key: 'a', text: 'hasil tambang' },
+          { key: 'b', text: 'warisan budaya' },
+          { key: 'c', text: 'bangunan modern' },
+          { key: 'd', text: 'teknologi canggih' }
+        ],
+        answer: 'b'
+      },
+      {
+        id: 'A2', section: 'A', number: 2, type: 'mcq',
+        prompt: 'Organisasi dunia di bawah PBB yang mencatat dan menetapkan warisan budaya Indonesia adalah ....',
+        options: [
+          { key: 'a', text: 'ASEAN' },
+          { key: 'b', text: 'WHO' },
+          { key: 'c', text: 'UNESCO' },
+          { key: 'd', text: 'UNICEF' }
+        ],
+        answer: 'c'
+      },
+      {
+        id: 'A3', section: 'A', number: 3, type: 'mcq',
+        prompt: 'Warisan budaya takbenda Indonesia yang ditetapkan UNESCO pada tahun 2005 dan biasa dipakai sebagai pelengkap pakaian tradisional adalah ....',
+        options: [
+          { key: 'a', text: 'batik' },
+          { key: 'b', text: 'angklung' },
+          { key: 'c', text: 'noken' },
+          { key: 'd', text: 'keris' }
+        ],
+        answer: 'd'
+      },
+      {
+        id: 'A4', section: 'A', number: 4, type: 'mcq',
+        prompt: 'Angklung ditetapkan sebagai warisan budaya takbenda oleh UNESCO pada 16 November 2010. Alat musik ini dianggap sebagai identitas budaya masyarakat Indonesia, khususnya di daerah ....',
+        options: [
+          { key: 'a', text: 'Jawa Tengah dan Yogyakarta' },
+          { key: 'b', text: 'Bali dan Lombok' },
+          { key: 'c', text: 'Jawa Barat dan Banten' },
+          { key: 'd', text: 'Sumatra Barat dan Riau' }
+        ],
+        answer: 'c'
+      },
+      {
+        id: 'A5', section: 'A', number: 5, type: 'mcq',
+        prompt: 'Noken merupakan tas tradisional khas Papua yang ditetapkan oleh UNESCO pada 4 Desember 2012. Tas ini dibuat dari bahan ....',
+        options: [
+          { key: 'a', text: 'serat kulit kayu yang dianyam dan dirajut' },
+          { key: 'b', text: 'kain sutera yang ditenun' },
+          { key: 'c', text: 'kulit kerbau yang dikeringkan' },
+          { key: 'd', text: 'bambu yang dibelah tipis' }
+        ],
+        answer: 'a'
+      },
+      {
+        id: 'A6', section: 'A', number: 6, type: 'mcq',
+        prompt: 'Selain wayang kulit, keris, batik, angklung, dan noken, warisan budaya Indonesia berikut ini yang juga tercatat di UNESCO adalah ....',
+        options: [
+          { key: 'a', text: 'rumah honai dan sinoman' },
+          { key: 'b', text: 'tari saman, kapal pinisi, dan pencak silat' },
+          { key: 'c', text: 'subak dan ritual Reba' },
+          { key: 'd', text: 'salam sarane dan baju bodo' }
+        ],
+        answer: 'b'
+      },
+      {
+        id: 'A7', section: 'A', number: 7, type: 'mcq',
+        prompt: 'Pengetahuan, nilai, kebiasaan, dan cara hidup yang dibuat oleh masyarakat setempat agar dapat hidup bersama dengan baik di lingkungannya disebut ....',
+        options: [
+          { key: 'a', text: 'budaya asing' },
+          { key: 'b', text: 'aturan modern' },
+          { key: 'c', text: 'kearifan lokal' },
+          { key: 'd', text: 'gaya hidup kota' }
+        ],
+        answer: 'c'
+      },
+      {
+        id: 'A8', section: 'A', number: 8, type: 'mcq',
+        prompt: "Pakaian adat masyarakat Ngada dari Nusa Tenggara Timur (NTT) yang disebut Sapo Weki atau Sapu Lu'e sering digunakan terutama saat berlangsungnya ....",
+        options: [
+          { key: 'a', text: 'tradisi sinoman' },
+          { key: 'b', text: 'upacara Subak' },
+          { key: 'c', text: 'festival pantun' },
+          { key: 'd', text: 'ritual Reba' }
+        ],
+        answer: 'd'
+      },
+      {
+        id: 'A9', section: 'A', number: 9, type: 'mcq',
+        prompt: 'Sistem irigasi tradisional di Bali yang dirancang untuk membagi air secara merata ke setiap sawah sekaligus melestarikan sumber air disebut ....',
+        options: [
+          { key: 'a', text: 'Subak' },
+          { key: 'b', text: 'Sinoman' },
+          { key: 'c', text: 'Ngaben' },
+          { key: 'd', text: 'Sasi' }
+        ],
+        answer: 'a'
+      },
+      {
+        id: 'A10', section: 'A', number: 10, type: 'mcq',
+        prompt: 'Dalam tradisi Subak di Bali, masyarakat mengadakan upacara di sawah dengan tujuan memohon keselamatan bagi tanaman padi agar ....',
+        options: [
+          { key: 'a', text: 'sawah menjadi tempat wisata' },
+          { key: 'b', text: 'hasil panen melimpah' },
+          { key: 'c', text: 'air laut tidak masuk ke sawah' },
+          { key: 'd', text: 'petani bisa berganti pekerjaan' }
+        ],
+        answer: 'b'
+      },
+      {
+        id: 'A11', section: 'A', number: 11, type: 'mcq',
+        prompt: 'Di Pulau Jawa, masyarakat sering berkumpul membantu persiapan hingga mendekorasi acara besar seperti pernikahan. Tradisi gotong royong membantu acara hajatan tersebut dikenal juga dengan tradisi ....',
+        options: [
+          { key: 'a', text: 'Subak' },
+          { key: 'b', text: 'Salam Sarane' },
+          { key: 'c', text: 'Sinoman' },
+          { key: 'd', text: 'Reba' }
+        ],
+        answer: 'c'
+      },
+      {
+        id: 'A12', section: 'A', number: 12, type: 'mcq',
+        prompt: 'Suku di wilayah Indonesia timur yang mendapat julukan sebagai "pengembara laut" karena tinggal di dekat laut dan pandai menyelam tanpa alat modern adalah suku ....',
+        options: [
+          { key: 'a', text: 'Ngada' },
+          { key: 'b', text: 'Asmat' },
+          { key: 'c', text: 'Minangkabau' },
+          { key: 'd', text: 'Bajo' }
+        ],
+        answer: 'd'
+      },
+      {
+        id: 'A13', section: 'A', number: 13, type: 'mcq',
+        prompt: 'Tradisi gotong royong di Pulau Jawa dapat memperkuat kebinekaan karena dilakukan oleh seluruh warga tanpa membedakan ....',
+        options: [
+          { key: 'a', text: 'waktu dan tempat tinggal' },
+          { key: 'b', text: 'agama, ras, dan kelas sosial' },
+          { key: 'c', text: 'usia dan jenis pekerjaan' },
+          { key: 'd', text: 'hobi dan makanan kesukaan' }
+        ],
+        answer: 'b'
+      },
+      {
+        id: 'A14', section: 'A', number: 14, type: 'mcq',
+        prompt: 'Di Sumatra Barat, adat Minangkabau menanamkan nilai persatuan kepada anak-anak sejak dini dengan mengajarkan cara mengambil keputusan bersama melalui ....',
+        options: [
+          { key: 'a', text: 'pertandingan olahraga' },
+          { key: 'b', text: 'pemungutan suara diam-diam' },
+          { key: 'c', text: 'perintah kepala desa saja' },
+          { key: 'd', text: 'musyawarah' }
+        ],
+        answer: 'd'
+      },
+      {
+        id: 'A15', section: 'A', number: 15, type: 'mcq',
+        prompt: 'Di Papua, tempat tinggal atau rumah komune yang menyediakan tempat untuk belajar hidup dalam kerukunan disebut sistem ....',
+        options: [
+          { key: 'a', text: 'Honai' },
+          { key: 'b', text: 'Joglo' },
+          { key: 'c', text: 'Gadang' },
+          { key: 'd', text: 'Tongkonan' }
+        ],
+        answer: 'a'
+      },
+
+      // BAGIAN B: ISIAN SINGKAT (10 Soal)
+      {
+        id: 'B1', section: 'B', number: 1, type: 'fill',
+        prompt: 'Batik ditetapkan oleh UNESCO sebagai warisan budaya takbenda pada tanggal ....',
+        accepted: ['2 oktober 2009', '02 oktober 2009', '2 okt 2009', '2-10-2009', '02-10-2009', '2/10/2009', '02/10/2009']
+      },
+      {
+        id: 'B2', section: 'B', number: 2, type: 'fill',
+        prompt: 'Alat musik tradisional dari Jawa Barat dan Banten yang ditetapkan UNESCO pada 16 November 2010 adalah ....',
+        accepted: ['angklung']
+      },
+      {
+        id: 'B3', section: 'B', number: 3, type: 'fill',
+        prompt: 'Tas tradisional Noken berasal dari daerah ....',
+        accepted: ['papua', 'provinsi papua']
+      },
+      {
+        id: 'B4', section: 'B', number: 4, type: 'fill',
+        prompt: 'Noken ditetapkan sebagai warisan budaya takbenda oleh UNESCO pada tanggal ....',
+        accepted: ['4 desember 2012', '04 desember 2012', '4 des 2012', '4-12-2012', '04-12-2012', '4/12/2012', '04/12/2012']
+      },
+      {
+        id: 'B5', section: 'B', number: 5, type: 'fill',
+        prompt: 'Salah satu contoh warisan budaya Indonesia lainnya yang tercatat di UNESCO selain wayang, keris, batik, angklung, dan noken adalah ....',
+        accepted: ['tari saman', 'saman', 'tiga genre tari bali', 'tari bali', 'kapal pinisi', 'pinisi', 'pencak silat', 'silat', 'pantun', 'gamelan', 'subak', 'jamu', 'reog ponorogo', 'reog', 'kebaya', 'kolintang']
+      },
+      {
+        id: 'B6', section: 'B', number: 6, type: 'fill',
+        prompt: 'Kearifan lokal diwariskan secara turun-temurun dari satu generasi ke ....',
+        accepted: ['generasi berikutnya', 'generasi selanjutnya', 'generasi penerus', 'generasi yang lain', 'generasi lain']
+      },
+      {
+        id: 'B7', section: 'B', number: 7, type: 'fill',
+        prompt: 'Pakaian adat masyarakat Ngada (NTT) disebut Sapo Weki atau ....',
+        accepted: ['sapu lue', 'sapu lu e', 'sapulue']
+      },
+      {
+        id: 'B8', section: 'B', number: 8, type: 'fill',
+        prompt: 'Kearifan lokal dari berbagai budaya di Indonesia untuk memperkuat .... Tunggal Ika.',
+        accepted: ['bhinneka', 'bhineka', 'bineka']
+      },
+      {
+        id: 'B9', section: 'B', number: 9, type: 'fill',
+        prompt: 'Pekerjaan yang berat akan terasa ringan apabila dilakukan secara ....',
+        accepted: ['gotong royong', 'bersama', 'bersama-sama', 'bersama sama', 'bekerja sama', 'kerja sama', 'kerjasama']
+      },
+      {
+        id: 'B10', section: 'B', number: 10, type: 'fill',
+        prompt: 'Suku Bajo di Sulawesi dikenal dengan julukan ....',
+        accepted: ['pengembara laut', 'suku pengembara laut', 'manusia perahu', 'pengelana laut']
+      }
+    ];
+
+    const SECTION_INFO = {
+      A: { title: 'Bagian A · Pilihan Ganda', icon: '🗺️' },
+      B: { title: 'Bagian B · Isian Singkat', icon: '✏️' }
+    };
+
+    let state = {
+      screen: 'welcome',
+      studentName: '',
+      studentClass: '',
+      formError: '',
+      currentIndex: 0,
+      answers: {},
+      showMap: false,
+      showFinishModal: false
+    };
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) state = Object.assign({}, state, JSON.parse(saved));
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function normalizeText(str) {
+      return String(str || '')
+        .toLowerCase()
+        .trim()
+        .replace(/[.,!?;:'"()]/g, '')
+        .replace(/\s+/g, ' ');
+    }
+
+    function isFillCorrect(q, userVal) {
+      const norm = normalizeText(userVal);
+      if (!norm) return false;
+      return q.accepted.some(acc => normalizeText(acc) === norm);
+    }
+
+    function isAnswered(q) {
+      const v = state.answers[q.id];
+      return v !== undefined && String(v).trim().length > 0;
+    }
+
+    function countAnswered() {
+      return QUESTIONS.filter(isAnswered).length;
+    }
+
+    function computeScores() {
+      const mcqQs = QUESTIONS.filter(q => q.type === 'mcq');
+      const fillQs = QUESTIONS.filter(q => q.type === 'fill');
+
+      let mcqCorrect = 0;
+      mcqQs.forEach(q => { if (state.answers[q.id] === q.answer) mcqCorrect++; });
+
+      let fillCorrect = 0;
+      fillQs.forEach(q => { if (isFillCorrect(q, state.answers[q.id])) fillCorrect++; });
+
+      const total = mcqQs.length + fillQs.length; // 25
+      const totalCorrect = mcqCorrect + fillCorrect;
+      const score = Math.round((totalCorrect / total) * 100);
+
+      return {
+        mcqCorrect, mcqTotal: mcqQs.length,
+        fillCorrect, fillTotal: fillQs.length,
+        totalCorrect, total, score
+      };
+    }
+
+    function buildWrongDetail() {
+      const wrongList = [];
+      QUESTIONS.forEach(q => {
+        if (q.type === 'mcq') {
+          const u = state.answers[q.id] || '-';
+          if (u !== q.answer) wrongList.push(`A${q.number}(${u})`);
+        } else if (q.type === 'fill') {
+          const u = (state.answers[q.id] || '-').trim();
+          if (!isFillCorrect(q, u)) wrongList.push(`B${q.number}(${u || '-'})`);
+        }
+      });
+      return wrongList.length ? wrongList.join(', ') : 'Tidak ada (Semua benar!)';
+    }
+
+    function buildWhatsAppUrl() {
+      const s = computeScores();
+      const nama = state.studentName || 'Siswa Kelas 6';
+      const kelas = state.studentClass || '-';
+      let msg = `*HASIL REMIDI IPS KELAS 6*\n`;
+      msg += `Kepada: ${TEACHER_NAME}\n`;
+      msg += `Nama  : ${nama}\n`;
+      msg += `Kelas : ${kelas}\n\n`;
+      msg += `• Bagian A (Pilihan Ganda): ${s.mcqCorrect}/${s.mcqTotal} benar\n`;
+      msg += `• Bagian B (Isian Singkat): ${s.fillCorrect}/${s.fillTotal} benar\n`;
+      msg += `• *Nilai Akhir: ${s.score} / 100*\n`;
+      msg += `• Detail Salah: ${buildWrongDetail()}`;
+      return `https://wa.me/${TEACHER_WA_NUMBER}?text=` + encodeURIComponent(msg);
+    }
+
+    // ---------------- RENDER: WELCOME ----------------
+    function renderWelcome() {
+      const answeredCount = countAnswered();
+      const hasProgress = answeredCount > 0;
+
+      return `
+        <div class="stack fade-in">
+          <div class="card card-map text-center stack">
+            ${INDONESIA_MAP_SVG}
+            <div><span class="badge">🗺️ IPS · Kelas 6 SD</span></div>
+            <h1>Remidi Online IPS</h1>
+            <p class="muted text-sm">
+              Kerjakan seluruh soal dengan teliti dan jujur. Setelah selesai, kirim hasil remidimu langsung ke WhatsApp <strong>${TEACHER_NAME}</strong>.
+            </p>
+            <div class="grid-2" style="text-align:left; margin-top:4px;">
+              <div class="mini-box">
+                <div style="font-weight:800; font-size:14px;">🗺️ Bagian A</div>
+                <div class="muted text-xs">15 Soal Pilihan Ganda</div>
+              </div>
+              <div class="mini-box">
+                <div style="font-weight:800; font-size:14px;">✏️ Bagian B</div>
+                <div class="muted text-xs">10 Soal Isian Singkat</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card stack">
+            <div class="stack" style="gap:6px;">
+              <label for="nameInput" style="font-weight:700; font-size:14px;">
+                Nama Lengkap Siswa <span style="color:var(--error);">*</span>
+              </label>
+              <input
+                id="nameInput"
+                class="input ${state.formError && !state.studentName ? 'input-err' : ''}"
+                type="text"
+                placeholder="Tulis nama lengkapmu di sini..."
+                value="${escapeHtml(state.studentName)}"
+                oninput="state.studentName = this.value;"
+              />
+            </div>
+
+            <div class="stack" style="gap:8px;">
+              <div style="font-weight:700; font-size:14px;">
+                Pilih Kelas <span style="color:var(--error);">*</span>
+              </div>
+              <div class="nav-bar">
+                <button
+                  type="button"
+                  onclick="selectClass('6A')"
+                  class="mode-card ${state.studentClass === '6A' ? 'active' : ''}"
+                >
+                  🏫 Kelas 6A ${state.studentClass === '6A' ? '✓' : ''}
+                </button>
+                <button
+                  type="button"
+                  onclick="selectClass('6B')"
+                  class="mode-card ${state.studentClass === '6B' ? 'active' : ''}"
+                >
+                  🏫 Kelas 6B ${state.studentClass === '6B' ? '✓' : ''}
+                </button>
+              </div>
+            </div>
+
+            ${state.formError ? `<div class="box-err text-xs" style="font-weight:700;">⚠️ ${escapeHtml(state.formError)}</div>` : ''}
+
+            <div class="stack" style="gap:8px; margin-top:4px;">
+              <button type="button" onclick="startQuiz()" class="btn btn-primary btn-block">
+                ${hasProgress ? `Lanjutkan Remidi (${answeredCount}/${QUESTIONS.length}) 🚀` : 'Mulai Remidi Sekarang 🚀'}
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // ---------------- RENDER: QUIZ (MODE UJIAN) ----------------
+    function renderQuiz() {
+      const q = QUESTIONS[state.currentIndex];
+      const sec = SECTION_INFO[q.section];
+      const answeredCount = countAnswered();
+      const progressPct = Math.round((answeredCount / QUESTIONS.length) * 100);
+      const currentVal = state.answers[q.id] || '';
+
+      const sectionStarts = { A: 0, B: 15 };
+      const sectionTabs = ['A', 'B'].map(s => {
+        const secQs = QUESTIONS.filter(x => x.section === s);
+        const secDone = secQs.filter(isAnswered).length;
+        return `
+          <button type="button" onclick="goToQuestion(${sectionStarts[s]})" class="tab ${q.section === s ? 'active' : ''}">
+            ${SECTION_INFO[s].icon} Bag. ${s} (${secDone}/${secQs.length})
+          </button>
+        `;
+      }).join('');
+
+      let bodyHtml = '';
+
+      if (q.type === 'mcq') {
+        bodyHtml = `<div class="stack" style="gap:10px; margin-top:12px;">` +
+          q.options.map(opt => {
+            const selected = currentVal === opt.key;
+            return `
+              <button type="button" onclick="selectMcq('${q.id}','${opt.key}')" class="option-btn ${selected ? 'selected' : ''}">
+                <span class="opt-letter">${opt.key}</span>
+                <span>${escapeHtml(opt.text)}</span>
+              </button>
+            `;
+          }).join('') + `</div>`;
+      } else {
+        bodyHtml = `
+          <div class="stack" style="gap:8px; margin-top:12px;">
+            <label for="fillInput" class="text-xs muted" style="font-weight:700;">
+              Ketik jawaban singkatmu pada kotak di bawah ini:
+            </label>
+            <input
+              id="fillInput"
+              type="text"
+              class="input"
+              value="${escapeHtml(currentVal)}"
+              placeholder="Tulis jawabanmu di sini..."
+              oninput="updateTextAnswer('${q.id}', this.value)"
+            />
+          </div>
+        `;
+      }
+
+      const mapHtml = state.showMap ? `
+        <div class="card stack fade-in">
+          <div class="row-between">
+            <strong class="text-sm">🗺️ Peta Soal (Tap nomor untuk lompat)</strong>
+            <button type="button" onclick="toggleMap()" class="btn btn-sm">Tutup ✕</button>
+          </div>
+          ${['A', 'B'].map(s => {
+            const items = QUESTIONS.map((item, idx) => ({ item, idx })).filter(x => x.item.section === s);
+            return `
+              <div class="stack" style="gap:6px;">
+                <div class="text-xs muted" style="font-weight:700;">${SECTION_INFO[s].title}</div>
+                <div class="map-grid">
+                  ${items.map(({ item, idx }) => {
+                    const cls = idx === state.currentIndex ? 'current' : isAnswered(item) ? 'done' : '';
+                    return `<button type="button" onclick="goToQuestion(${idx}); toggleMap();" class="map-btn ${cls}">${item.number}</button>`;
+                  }).join('')}
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      ` : '';
+
+      const isFirst = state.currentIndex === 0;
+      const isLast = state.currentIndex === QUESTIONS.length - 1;
+
+      return `
+        <div class="stack">
+          <!-- Top Bar -->
+          <div class="card stack" style="gap:10px; padding:14px;">
+            <div class="row-between">
+              <div class="row" style="gap:8px;">
+                <strong class="text-sm">👤 ${escapeHtml(state.studentName || 'Siswa')} · Kelas ${escapeHtml(state.studentClass || '')}</strong>
+              </div>
+              <div class="row" style="gap:6px;">
+                <button type="button" onclick="toggleMap()" class="btn btn-sm">🗺️ ${answeredCount}/${QUESTIONS.length}</button>
+                <button type="button" onclick="confirmFinish()" class="btn btn-sm btn-finish">Selesai ✓</button>
+              </div>
+            </div>
+
+            <div class="stack" style="gap:4px;">
+              <div class="progress-track">
+                <div class="progress-fill" style="width:${progressPct}%"></div>
+              </div>
+              <div class="row-between text-xs muted">
+                <span>Soal ${state.currentIndex + 1} dari ${QUESTIONS.length}</span>
+                <span>${answeredCount} terjawab (${progressPct}%)</span>
+              </div>
+            </div>
+
+            <div class="tabs">${sectionTabs}</div>
+          </div>
+
+          ${mapHtml}
+
+          <!-- Question Card -->
+          <div class="card card-map fade-in">
+            <div class="row-between" style="margin-bottom:10px;">
+              <span class="badge">${sec.icon} ${sec.title}</span>
+              <span class="badge badge-neutral">No. ${q.number}</span>
+            </div>
+            <div class="divider"></div>
+            <div class="prompt-text" style="margin-top:12px;">${escapeHtml(q.prompt)}</div>
+            ${bodyHtml}
+          </div>
+
+          ${state.showFinishModal ? `
+            <div class="card box-warn stack text-center fade-in">
+              <div style="font-weight:800; font-size:16px;">🤔 Yakin ingin menyelesaikan remidi?</div>
+              <p class="text-sm">
+                ${QUESTIONS.length - answeredCount > 0
+                  ? `Masih ada <strong>${QUESTIONS.length - answeredCount} soal</strong> yang belum dijawab. `
+                  : ''}
+                Setelah selesai, jawaban <strong>tidak dapat diubah lagi</strong>.
+              </p>
+              <div class="nav-bar">
+                <button type="button" onclick="closeFinishModal()" class="btn">Cek Lagi</button>
+                <button type="button" onclick="finishNow()" class="btn btn-finish">Ya, Selesai ✓</button>
+              </div>
+            </div>
+          ` : ''}
+
+          <!-- Bottom Navigation -->
+          <div class="nav-bar">
+            <button type="button" onclick="prevQuestion()" ${isFirst ? 'disabled' : ''} class="btn">
+              ⬅️ Sebelumnya
+            </button>
+            ${isLast ? `
+              <button type="button" onclick="confirmFinish()" class="btn btn-finish">
+                Selesai Remidi ✓
+              </button>
+            ` : `
+              <button type="button" onclick="nextQuestion()" class="btn btn-primary">
+                Selanjutnya ➡️
+              </button>
+            `}
+          </div>
+        </div>
+      `;
+    }
+
+    // ---------------- RENDER: FINISH SCREEN (LOCKED, DIRECT WHATSAPP) ----------------
+    function renderResults() {
+      const answeredCount = countAnswered();
+      return `
+        <div class="stack fade-in">
+          <div class="card card-map text-center stack">
+            ${INDONESIA_MAP_SVG}
+            <div style="font-size:42px; line-height:1;">🧭</div>
+            <h1>Remidi Selesai!</h1>
+            <p class="text-sm muted">
+              Terima kasih, <strong>${escapeHtml(state.studentName)}</strong> (<strong>Kelas ${escapeHtml(state.studentClass)}</strong>).<br />
+              Kamu telah menjawab <strong>${answeredCount} dari ${QUESTIONS.length} soal</strong> dan jawabanmu sudah dikunci.
+            </p>
+            <div class="box-ok text-sm">
+              Klik tombol hijau di bawah ini untuk langsung mengirim hasil remidimu ke WhatsApp <strong>${TEACHER_NAME}</strong>!
+            </div>
+            <div class="stack" style="gap:10px; margin-top:4px;">
+              <a
+                href="${buildWhatsAppUrl()}"
+                target="_blank"
+                rel="noopener"
+                class="btn btn-block"
+                style="background:#16a34a; border-color:#16a34a; color:#ffffff; box-shadow:0 3px 10px rgba(22,163,74,0.25);"
+              >
+                📲 Kirim Hasil ke WA ${TEACHER_NAME}
+              </a>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // ---------------- ACTIONS ----------------
+    function selectClass(cls) {
+      const el = document.getElementById('nameInput');
+      if (el) state.studentName = el.value;
+      state.studentClass = cls;
+      state.formError = '';
+      saveState(); render();
+    }
+
+    function startQuiz() {
+      const el = document.getElementById('nameInput');
+      if (el) state.studentName = el.value.trim();
+      if (!state.studentName && !state.studentClass) {
+        state.formError = 'Tolong isi Nama Lengkap dan pilih Kelas (6A atau 6B) terlebih dahulu ya!';
+        render(); return;
+      }
+      if (!state.studentName) {
+        state.formError = 'Tolong isi Nama Lengkap terlebih dahulu ya!';
+        render(); return;
+      }
+      if (!state.studentClass) {
+        state.formError = 'Tolong pilih Kelas 6A atau 6B terlebih dahulu ya!';
+        render(); return;
+      }
+      state.formError = '';
+      state.screen = 'quiz';
+      saveState(); render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function selectMcq(qid, key) {
+      state.answers[qid] = key;
+      saveState(); render();
+    }
+
+    function updateTextAnswer(qid, val) {
+      state.answers[qid] = val;
+      saveState();
+    }
+
+    function toggleMap() { state.showMap = !state.showMap; render(); }
+
+    function goToQuestion(idx) {
+      state.currentIndex = Math.max(0, Math.min(QUESTIONS.length - 1, idx));
+      state.showFinishModal = false;
+      saveState(); render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function prevQuestion() { if (state.currentIndex > 0) goToQuestion(state.currentIndex - 1); }
+    function nextQuestion() { if (state.currentIndex < QUESTIONS.length - 1) goToQuestion(state.currentIndex + 1); }
+
+    function confirmFinish() {
+      state.showFinishModal = true;
+      render();
+    }
+
+    function closeFinishModal() { state.showFinishModal = false; render(); }
+
+    function finishNow() {
+      state.showFinishModal = false;
+      state.showMap = false;
+      state.screen = 'results';
+      saveState(); render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function render() {
+      const app = document.getElementById('app');
+      if (state.screen === 'welcome') app.innerHTML = renderWelcome();
+      else if (state.screen === 'quiz') app.innerHTML = renderQuiz();
+      else app.innerHTML = renderResults();
+    }
+
+    loadState();
+    render();
+  </script>
+</body>
+</html>
